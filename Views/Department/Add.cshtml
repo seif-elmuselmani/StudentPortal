@@ -1,0 +1,33 @@
+@model StudentPortal.Models.Department
+@{
+    ViewData["Title"] = "Add Department";
+}
+
+<h1>Add New Department</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post" action="/Department/Add">
+
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="All" class="text-danger"></div>
+            
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label">Department Name</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="MgrName" class="form-label">Manager Name</label>
+                <input asp-for="MgrName" class="form-control" />
+                <span asp-validation-for="MgrName" class="text-danger"></span>
+            </div>
+
+            <hr />
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a asp-action="ShowAll" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
